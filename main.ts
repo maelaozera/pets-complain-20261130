@@ -7,10 +7,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "You spent $90 on my bed. I sleep in the box. The box, Gary. THE BOX.";
 
-function validate(line: string): void {
-  if (line.length < 1 || line.length > 140) {
+// Gate: the competition requires a single line of 1-140 characters.
+const MIN_CHARS = 1;
+const MAX_CHARS = 140;
+
+function validateLine(line: string): void {
+  if (line.length < MIN_CHARS || line.length > MAX_CHARS) {
     throw new Error(
-      `entry must be 1-140 characters, got ${line.length}`,
+      `entry must be ${MIN_CHARS}-${MAX_CHARS} characters, got ${line.length}`,
     );
   }
   if (line.trim().length === 0) {
@@ -21,7 +25,7 @@ function validate(line: string): void {
   }
 }
 
-validate(LINE);
+validateLine(LINE);
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 console.log(`wrote ${LINE.length} characters to /output/entry.txt`);
